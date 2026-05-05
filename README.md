@@ -20,7 +20,7 @@ This project implements a procedural sky system that allows developers to scrub 
 
 ### Video Demonstration
 
-[https://github.com/karthikumarchyouth-dev/dynamic_sky/blob/main/screenshots/video.mp4](https://github.com/karthikumarchyouth-dev/dynamic_sky/blob/main/screenshots/video.mp4)
+[https://youtu.be/7LFum09fmQQ](https://youtu.be/7LFum09fmQQ)
 
 *Scrubbing through dawn, day, dusk, and night in seconds*
 
