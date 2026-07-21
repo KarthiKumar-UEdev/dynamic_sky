@@ -126,7 +126,7 @@ This is a learning project, but suggestions and improvements are welcome!
 
 ## 📧 Contact
 
-Your Name - [https://github.com/karthikumarchyouth-dev](https://github.com/karthikumarchyouth-dev)
+Karthi Kumar S - [https://github.com/karthikumarchyouth-dev](https://github.com/karthikumarchyouth-dev)
 
 Project Link: [https://github.com/karthikumarchyouth-dev/dynamic_sky](https://github.com/karthikumarchyouth-dev/dynamic_sky)
 
