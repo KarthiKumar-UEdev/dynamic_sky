@@ -1,0 +1,21 @@
+{
+	"FileVersion": 3,
+	"Version": 6,
+	"VersionName": "2.0",
+	"FriendlyName": "Dynamic Sky",
+	"Description": "Day, night, weather, seasons and moon phases for any level, with a control panel in the editor and in the game. Open it from Tools > Dynamic Sky.",
+	"Category": "Environment",
+	"CreatedBy": "Karthi Kumar S",
+	"CanContainContent": true,
+	"EnabledByDefault": true,
+	"Installed": false,
+	"Plugins": [
+		{
+			"Name": "PythonScriptPlugin",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
+		}
+	]
+}
