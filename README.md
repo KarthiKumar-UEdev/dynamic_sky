@@ -60,7 +60,7 @@ These show the first version, before weather was added: [watch the video on YouT
 
 ## Known limits
 
-- Tested in the Unreal Editor. A packaged game has not been tested yet.
+- Tested in the Unreal Editor and in a packaged Windows game (Development build). A Shipping build has not been tested yet.
 - There are no weather sounds. The plugin has an event for each lightning strike, so you can play your own thunder.
 - Snow is a surface effect and does not raise the ground.
 
