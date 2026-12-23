@@ -1,135 +1,73 @@
-# Dynamic Sky System - Unreal Engine
+# Dynamic Sky
 
-A real-time day-night cycle system with an intuitive runtime UI for controlling time-of-day in Unreal Engine.
+A plugin for Unreal Engine 5.6 that gives any level a day and night cycle, weather, seasons and moon phases, with one
+simple control panel in the editor and in the game. It is made entirely with Blueprints and materials, so there is
+nothing to compile.
 
-![Dynamic Sky System](https://img.shields.io/badge/Unreal%20Engine-5-black?style=flat&logo=unrealengine)
+![The in-game control panel in the demo map](Plugins/DynamicSky/Resources/ControlPanel.png)
 
-## 📋 Overview
+## Features
 
-This project implements a procedural sky system that allows developers to scrub through a complete 24-hour day-night cycle in real-time. Built as a learning project while exploring Unreal Engine's lighting and atmospheric rendering capabilities.
+- **Time of day:** drag a slider or let time pass by itself. Sun, moon and stars follow.
+- **Weather:** clear, cloudy, rain, storm and snow, with smooth changes between them.
+- **Rain:** wet ground, puddles with ripples, and lightning. Rain stays out from under roofs.
+- **Snow:** builds up on the ground, melts later, and characters leave footprints.
+- **Climate:** seasons, temperature and weather that changes by itself. Temperate, tropical, desert and arctic are included.
+- **Moon phases:** from new to full moon, with matching moonlight.
+- **Control panel:** the same controls in the Unreal Editor and in the game.
 
-## ✨ Features
+## Use the plugin in your own project
 
-- **Real-time Time Control** - Instantly jump to any time of day using an intuitive circular UI
-- **Procedural Sky Rendering** - Dynamic atmospheric scattering and celestial positioning
-- **Smooth Transitions** - Seamless lighting changes between different times of day
-- **Runtime Adjustable** - No need to rebake lighting or wait for time-lapse
-- **Visual Feedback** - Color-coded timeline showing day (orange), night (blue), and transition periods
+You need Unreal Engine 5.6.
 
-## 🎮 Demo
-
-### Video Demonstration
-
-[https://youtu.be/7LFum09fmQQ](https://youtu.be/7LFum09fmQQ)
-
-*Scrubbing through dawn, day, dusk, and night in seconds*
-
-### Screenshots
-
-**Night Time - Moonlit Scene**
-
-![Night Time](screenshots/night.png)
-
-**Golden Hour - Sunset**
-
-![Sunset](screenshots/sunset.png)
-
-**Daytime - Clear Sky**
-
-![Daytime](screenshots/day.png)
-
-## 🛠️ Built With
-
-- **Engine**: Unreal Engine 5
-- **Language**: Blueprints / C++ *(specify which you used)*
-- **Rendering**: Procedural sky dome with atmospheric scattering
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Unreal Engine 5.x or higher
-- Basic understanding of Unreal Engine's lighting system
-
-### Installation
-
-1. Clone the repository
+1. Get this repository:
    ```bash
-   git clone https://github.com/yourusername/dynamic-sky-system.git
+   git clone https://github.com/KarthiKumar-UEdev/dynamic_sky.git
    ```
+   It is a large download, because it also holds the demo project's landscape and grass.
+2. Copy the `Plugins/DynamicSky` folder into your own project's `Plugins` folder. Create `Plugins` if it is not there.
+3. Restart Unreal, then click **Dynamic Sky** in the toolbar, or choose **Tools > Dynamic Sky**.
+4. Click **Add sky to level**, and pick a time and a weather.
 
-2. Open the project in Unreal Engine
+While playing, press **P** or click **Sky controls** to change the sky.
 
-3. Navigate to the main level/map
+The [plugin guide](Plugins/DynamicSky/README.md) explains every setting, how to make your own weather and climates, and
+how to use the sky from your own Blueprints.
 
-4. Press Play to test the dynamic sky system
+## Try the demo project
 
-### Usage
+1. Open `dynamic_sky.uproject` in Unreal Engine 5.6.
+2. The grass landscape, `MainMap`, opens by itself. Press Play.
+3. For a small level that shows rain, puddles, snow and shelter clearly, open `L_DynamicSkyDemo` from the plugin's `Maps`
+   folder. Turn on **Show Plugin Content** in the Content Browser settings to see it.
 
-1. **UI Control**: Use the circular time-of-day widget in the top-left corner
-2. **Drag the Handle**: Click and drag around the circle to change time
-3. **Click Anywhere**: Click on the circle to jump to a specific time
-4. **Icons**: 
-   - ☀️ Sun icon = Noon (12:00)
-   - 🌙 Moon icon = Midnight (00:00)
-   - 🌅 Sunrise/Sunset icons = Dawn/Dusk
+## Pictures and video
 
-## 📁 Project Structure
+These show the first version, before weather was added: [watch the video on YouTube](https://youtu.be/7LFum09fmQQ).
 
-```
-DynamicSkySystem/
-├── Content/
-│   ├── Blueprints/
-│   │   ├── BP_DynamicSky          # Main sky system blueprint
-│   │   └── BP_TimeOfDayUI         # UI widget blueprint
-│   ├── Materials/
-│   │   └── M_ProceduralSky        # Sky material
-│   └── Maps/
-│       └── MainLevel              # Demo scene
-├── Config/
-└── README.md
-```
+| Night | Sunset | Day |
+| --- | --- | --- |
+| ![Night](screenshots/night.png) | ![Sunset](screenshots/sunset.png) | ![Day](screenshots/day.png) |
 
-## 🎯 How It Works
+## What is in this repository
 
-The system works by:
+| Folder | What it holds |
+| --- | --- |
+| `Plugins/DynamicSky` | The plugin. This is all you need for your own project |
+| `Content/Maps` | `MainMap`, the demo landscape |
+| `Content/PN_GrassLibrary`, `StarterContent`, `ThirdPerson`, `Cine_Cam` | Assets the demo project uses. The plugin does not need them |
+| `Config` | Settings for the demo project |
 
-1. **Sky Dome**: A procedural material that calculates atmospheric scattering based on sun position
-2. **Directional Light**: Rotates and adjusts intensity based on time of day
-3. **UI Controller**: Translates circular slider input to time values (0-24 hours)
-4. **Blueprint Logic**: Updates sky parameters and light rotation in real-time
+## Known limits
 
-## 🔧 Customization
+- Tested in the Unreal Editor and in a packaged Windows game (Development build). A Shipping build has not been tested yet.
+- There are no weather sounds. The plugin has an event for each lightning strike, so you can play your own thunder.
+- Snow is a surface effect and does not raise the ground.
 
-You can customize various aspects:
+## Contributing
 
-- **Sky Colors**: Adjust gradient colors in the sky material
-- **Transition Speed**: Modify interpolation speed in the main blueprint
-- **UI Position**: Reposition the widget in the HUD blueprint
-- **Sun/Moon Size**: Scale celestial bodies in the material parameters
+This is a learning project, and suggestions are welcome. Open an issue, or fork the repository and send a pull request.
 
-## 🤝 Contributing
+## Contact
 
-This is a learning project, but suggestions and improvements are welcome!
-
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 🙏 Acknowledgments
-
-- Inspired by various open-world game lighting systems
-- Built while learning Unreal Engine fundamentals
-- Thanks to the Unreal Engine community for tutorials and resources
-
-## 📧 Contact
-
-Karthi Kumar S - [https://github.com/karthikumarchyouth-dev](https://github.com/karthikumarchyouth-dev)
-
-Project Link: [https://github.com/karthikumarchyouth-dev/dynamic_sky](https://github.com/karthikumarchyouth-dev/dynamic_sky)
-
----
-
-⭐ If you found this project helpful, please consider giving it a star!
+Karthi Kumar S - [github.com/KarthiKumar-UEdev](https://github.com/KarthiKumar-UEdev)

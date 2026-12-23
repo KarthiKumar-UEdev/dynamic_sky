@@ -1,0 +1,25 @@
+# Unreal rebuilds all of these by itself
+/Binaries/
+/DerivedDataCache/
+/Intermediate/
+/Saved/
+/Plugins/**/Binaries/
+/Plugins/**/Intermediate/
+
+# Build can hold real files such as app icons, so only its generated parts are ignored
+/Build/*/FileOpenOrder/
+/Build/**/*.pak
+
+# Code editors and generated project files
+/.vs/
+/.idea/
+/.vscode/
+/*.sln
+/*.suo
+/*.VC.db
+/*.opensdf
+/*.sdf
+
+# Python
+__pycache__/
+*.pyc
